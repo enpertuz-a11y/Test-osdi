@@ -1,0 +1,3 @@
+# PPT Master dependencies (skill vendored in .claude/skills/ppt-master)
+# Install: pip install -r requirements.txt
+-r .claude/skills/ppt-master/requirements.txt
