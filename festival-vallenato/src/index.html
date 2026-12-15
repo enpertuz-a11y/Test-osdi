@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:PF;src:url(../fonts/Playfair.ttf);font-style:normal;font-weight:400 900}
+@font-face{font-family:PF;src:url(../fonts/PlayfairItalic.ttf);font-style:italic;font-weight:400 900}
+@font-face{font-family:IN;src:url(../fonts/Inter.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b2a1a}
+#stage{position:absolute;inset:0;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 35%,#1f6b3d 0%,#0f3d24 45%,#071d11 100%)}
+/* sombrero vueltiao stripes */
+#stripes{position:absolute;left:-200px;right:-200px;height:120px;opacity:.13}
+#glow{position:absolute;width:900px;height:900px;border-radius:50%;left:90px;top:520px;
+ background:radial-gradient(circle,#f2c14e55,transparent 65%);filter:blur(30px)}
+#header{position:absolute;top:150px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:20}
+#pill{background:#fff;color:#111;font:800 54px IN;padding:14px 34px;border-radius:18px;letter-spacing:.5px;
+ box-shadow:0 10px 30px #0006}
+#sub{color:#fff;font:700 34px IN;text-shadow:0 3px 10px #000a}
+#cardwrap{position:absolute;left:110px;top:400px;width:860px;height:1300px;perspective:2200px}
+.card{position:absolute;inset:0;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px #000a,0 0 0 1px #ffffff22;
+ transform-origin:50% 50%}
+.light{background:linear-gradient(180deg,#fbf6ea 0%,#f1e6cc 100%);color:#1c1c1c}
+.dark{background:radial-gradient(ellipse at 50% 30%,#22492f,#0b1a10 80%);color:#f6efdc}
+.pre{position:absolute;top:120px;left:0;right:0;text-align:center;font:500 46px IN;letter-spacing:-.5px;opacity:.85}
+.big{position:absolute;top:185px;line-height:1.02;left:30px;right:30px;text-align:center;font:italic 700 150px/1 PF;letter-spacing:-3px}
+.light .big{color:#1d6a3a}
+.dark .big{color:#f2c14e}
+.post{position:absolute;left:0;right:0;text-align:center;font:600 42px IN;opacity:.8}
+.art{position:absolute;left:0;right:0;bottom:0;height:880px;display:flex;align-items:flex-end;justify-content:center}
+.ring{position:absolute;width:760px;height:760px;left:50px;bottom:40px;border-radius:50%;border:4px dotted #0000002a}
+.dark .ring{border-color:#ffffff22}
+.spark{position:absolute;font:40px IN;color:#c9a227}
+.grain{position:absolute;inset:0;opacity:.06;background-image:repeating-radial-gradient(circle at 17% 32%,#000 0 1px,transparent 1px 3px)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:30;pointer-events:none}
+#fade{position:absolute;inset:0;background:#000;opacity:0;z-index:40}
+#handle{position:absolute;right:60px;top:300px;color:#fff;font:700 24px IN;opacity:.7;z-index:20}
+</style></head>
+<body><div id="stage">
+ <svg id="stripes" viewBox="0 0 1480 120" preserveAspectRatio="none"></svg>
+ <div id="glow"></div>
+ <div id="header"><div id="pill">FESTIVAL VALLENATO 🪗</div><div id="sub">(la historia en 45 segundos)</div></div>
+ <div id="cardwrap"></div>
+ <div id="flash"></div><div id="fade"></div>
+</div>
+<script>
+// ---------- SVG art ----------
+const A = {};
+A.sierra = `<svg width="760" height="760" viewBox="0 0 760 760">
+ <circle cx="380" cy="330" r="150" fill="#f2c14e"/><circle cx="380" cy="330" r="190" fill="#f2c14e" opacity=".18"/>
+ <path d="M0 620 L150 380 L230 470 L360 250 L470 430 L560 330 L760 620 Z" fill="#2f6b48"/>
+ <path d="M310 330 L360 250 L410 330 L385 315 L360 340 L335 312 Z" fill="#fff"/>
+ <path d="M520 390 L560 330 L600 390 L580 380 L560 395 L540 380Z" fill="#fff"/>
+ <path d="M0 760 L0 560 L120 470 L260 590 L420 460 L600 600 L760 520 L760 760Z" fill="#1d4d33"/>
+ <path d="M0 760 L0 660 Q190 610 380 660 T760 650 L760 760Z" fill="#123623"/></svg>`;
+A.rio = `<svg width="760" height="760" viewBox="0 0 760 760">
+ <circle cx="380" cy="300" r="120" fill="#f2c14e" opacity=".9"/>
+ <g fill="none" stroke-linecap="round" stroke-width="22">
+ ${[0,1,2,3,4,5].map(i=>`<path d="M${-40+i*10} ${430+i*55} q95 -40 190 0 t190 0 t190 0 t190 0" stroke="${['#5fb3c9','#3d93b0','#2c7a9a','#1f6283','#1d4f6c','#173d54'][i]}"/>`).join('')}
+ </g>
+ <g fill="#8a7b62"><ellipse cx="140" cy="720" rx="70" ry="28"/><ellipse cx="620" cy="700" rx="90" ry="34"/><ellipse cx="420" cy="740" rx="60" ry="22"/></g>
+ <path d="M80 420 q-10 -160 40 -230 q30 60 10 230z" fill="#2f6b48"/>
+ <path d="M660 420 q20 -190 -30 -260 q-40 80 -10 260z" fill="#2f6b48"/></svg>`;
+A.year = `<svg width="760" height="760" viewBox="0 0 760 760">
+ <text x="380" y="470" text-anchor="middle" font-family="PF" font-weight="900" font-size="300" fill="#f2c14e">1968</text>
+ <line x1="120" y1="530" x2="640" y2="530" stroke="#f2c14e" stroke-width="4" opacity=".5"/>
+ <text x="380" y="600" text-anchor="middle" font-family="IN" font-weight="600" font-size="40" fill="#f6efdc" letter-spacing="8">VALLEDUPAR · CESAR</text></svg>`;
+function accordion(scale=1){return `<svg width="${640*scale}" height="${520*scale}" viewBox="0 0 640 520">
+ <rect x="20" y="40" width="150" height="440" rx="20" fill="#b3261e"/><rect x="34" y="54" width="122" height="412" rx="12" fill="#8e1c16"/>
+ ${[0,1,2,3,4,5,6].map(r=>[0,1].map(c=>`<circle cx="${70+c*50}" cy="${100+r*55}" r="14" fill="#f6efdc"/>`).join('')).join('')}
+ <g>${Array.from({length:12}).map((_,i)=>`<rect x="${170+i*25}" y="${i%2?52:40}" width="25" height="${i%2?416:440}" fill="${i%2?'#1c1c1c':'#2c2c2c'}"/><line x1="${170+i*25}" y1="40" x2="${170+i*25}" y2="480" stroke="#c9a227" stroke-width="3"/>`).join('')}</g>
+ <rect x="470" y="30" width="150" height="460" rx="20" fill="#b3261e"/><rect x="484" y="44" width="122" height="432" rx="12" fill="#8e1c16"/>
+ ${[0,1,2,3,4,5,6,7].map(r=>[0,1,2].map(c=>`<circle cx="${510+c*35}" cy="${85+r*50+(c==1?20:0)}" r="12" fill="#f6efdc" stroke="#c9a227" stroke-width="3"/>`).join('')).join('')}
+ <rect x="470" y="20" width="150" height="20" rx="8" fill="#c9a227"/><rect x="20" y="30" width="150" height="20" rx="8" fill="#c9a227"/></svg>`}
+A.acordeon = `<div style="margin-bottom:120px">${accordion(1.1)}</div>`;
+function caja(s=1){return `<svg width="${420*s}" height="${520*s}" viewBox="0 0 420 520">
+ <path d="M40 90 L380 90 L340 480 L80 480 Z" fill="#8a5a2b"/>
+ <path d="M40 90 L380 90 L340 480 L80 480 Z" fill="url(#wd)" opacity=".4"/>
+ <defs><linearGradient id="wd"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
+ <polyline points="${Array.from({length:9}).map((_,i)=>`${55+i*39},${i%2?470:110}`).join(' ')}" fill="none" stroke="#f6efdc" stroke-width="7"/>
+ <ellipse cx="210" cy="90" rx="172" ry="44" fill="#e9d9b4" stroke="#5c3a1a" stroke-width="10"/>
+ <ellipse cx="210" cy="480" rx="130" ry="26" fill="#5c3a1a"/></svg>`}
+A.caja = `<div style="margin-bottom:150px">${caja(1.15)}</div>`;
+function guacharaca(s=1){return `<svg width="${620*s}" height="${520*s}" viewBox="0 0 620 520">
+ <g transform="rotate(-28 310 260)">
+ <rect x="40" y="220" width="540" height="80" rx="40" fill="#c08a3e"/>
+ ${Array.from({length:24}).map((_,i)=>`<line x1="${90+i*19}" y1="224" x2="${90+i*19}" y2="296" stroke="#7a5220" stroke-width="5"/>`).join('')}
+ <rect x="40" y="220" width="90" height="80" rx="40" fill="#8a5a2b"/></g>
+ <g transform="translate(330 330) rotate(-20)">
+ <rect x="0" y="0" width="190" height="44" rx="20" fill="#5c3a1a"/>
+ ${[0,1,2,3,4,5].map(i=>`<line x1="${-4}" y1="${4+i*7}" x2="-150" y2="${-30+i*14}" stroke="#bbb" stroke-width="5"/>`).join('')}
+ </g></svg>`}
+A.guacharaca = `<div style="margin-bottom:140px">${guacharaca(1.1)}</div>`;
+A.tres = `<div style="position:relative;width:860px;height:700px">
+ <div style="position:absolute;left:40px;top:250px;transform:rotate(-8deg)">${caja(.62)}</div>
+ <div style="position:absolute;left:210px;top:80px">${accordion(.7)}</div>
+ <div style="position:absolute;left:420px;top:330px;transform:rotate(6deg)">${guacharaca(.65)}</div></div>`;
+A.diablo = `<svg width="760" height="760" viewBox="0 0 760 760">
+ <circle cx="380" cy="380" r="300" fill="#2a0d0a"/>
+ <path d="M240 300 Q200 160 150 120 Q260 160 300 260Z M520 300 Q560 160 610 120 Q500 160 460 260Z" fill="#c0392b"/>
+ <path d="M240 280 Q380 200 520 280 L540 420 Q520 560 380 620 Q240 560 220 420Z" fill="#c0392b"/>
+ <path d="M280 360 L350 390 L280 400Z M480 360 L410 390 L480 400Z" fill="#f2c14e"/>
+ <path d="M300 480 Q380 540 460 480 Q380 510 300 480Z" fill="#2a0d0a"/>
+ <path d="M380 620 L360 690 L380 670 L400 690Z" fill="#c0392b"/>
+ ${[0,1,2,3,4].map(i=>`<path d="M${150+i*115} 760 q${-30} -90 ${10} -150 q20 60 40 20 q30 70 -10 130z" fill="#e8742c" opacity=".85"/>`).join('')}</svg>`;
+A.aires = `<div style="position:absolute;top:0;left:0;right:0;bottom:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+ ${['Paseo','Merengue','Son','Puya'].map((w,i)=>`<div class="aire" style="font:italic 700 130px/1.12 PF;color:${i%2?'#f6efdc':'#f2c14e'}">${w}</div>`).join('')}</div>`;
+A.corona = `<svg width="760" height="760" viewBox="0 0 760 760">
+ <path d="M140 520 L110 230 L250 370 L380 170 L510 370 L650 230 L620 520Z" fill="#e0b43a" stroke="#9a7419" stroke-width="10" stroke-linejoin="round"/>
+ <rect x="140" y="520" width="480" height="80" rx="14" fill="#c9a227" stroke="#9a7419" stroke-width="10"/>
+ <circle cx="110" cy="225" r="26" fill="#b3261e"/><circle cx="650" cy="225" r="26" fill="#b3261e"/><circle cx="380" cy="160" r="30" fill="#1d6a3a"/>
+ <circle cx="260" cy="560" r="18" fill="#1d6a3a"/><circle cx="380" cy="560" r="22" fill="#b3261e"/><circle cx="500" cy="560" r="18" fill="#1d6a3a"/></svg>`;
+A.sombrero = `<svg width="760" height="760" viewBox="0 0 760 760">
+ <ellipse cx="380" cy="470" rx="340" ry="130" fill="#efe3c4" stroke="#1c1c1c" stroke-width="6"/>
+ ${[300,250,200].map((rx,i)=>`<ellipse cx="380" cy="470" rx="${rx}" ry="${rx*0.38}" fill="none" stroke="#1c1c1c" stroke-width="14" stroke-dasharray="18 12"/>`).join('')}
+ <path d="M220 470 Q220 250 380 230 Q540 250 540 470 Q380 520 220 470Z" fill="#efe3c4" stroke="#1c1c1c" stroke-width="6"/>
+ ${[300,350,400].map(y=>`<path d="M${235+ (400-y)*0.1} ${y} Q380 ${y+30} ${525-(400-y)*0.1} ${y}" fill="none" stroke="#1c1c1c" stroke-width="12" stroke-dasharray="16 10"/>`).join('')}</svg>`;
+A.claude = `<svg width="600" height="600" viewBox="-300 -300 600 600">
+ ${Array.from({length:12}).map((_,i)=>`<rect x="-16" y="-250" width="32" height="${i%2?190:230}" rx="16" fill="#D97757" transform="rotate(${i*30})"/>`).join('')}</svg>`;
+
+// ---------- scenes ----------
+const S = [
+ {d:3.4,t:'light',pre:'Cada abril, una ciudad entera',big:'se detiene',art:'sierra'},
+ {d:3.2,t:'light',pre:'Es Valledupar, a orillas del',big:'Guatapurí',art:'rio',bs:135},
+ {d:3.6,t:'dark', pre:'Allí nació el',big:'Festival de la Leyenda Vallenata',bs:96,art:'year'},
+ {d:3.8,t:'light',pre:'Lo soñaron Rafael',big:'Escalona',post:'Consuelo Araújo y López Michelsen',postY:370,art:'sombrero'},
+ {d:3.4,t:'light',pre:'Todo cabe en',big:'tres instrumentos',art:'tres',bs:110},
+ {d:2.9,t:'light',pre:'El acordeón: llegó de',big:'Europa',art:'acordeon'},
+ {d:2.9,t:'light',pre:'La caja: herencia',big:'africana',art:'caja'},
+ {d:2.9,t:'light',pre:'La guacharaca: raíz',big:'indígena',art:'guacharaca'},
+ {d:3.8,t:'dark', pre:'Y la leyenda de Francisco el Hombre',big:'venció al diablo',art:'diablo',bs:118,post:'tocando el Credo al revés',postY:380},
+ {d:3.6,t:'dark', pre:'Se compite en cuatro aires',big:'',art:'aires'},
+ {d:3.4,t:'light',pre:'Y solo uno se corona',big:'Rey Vallenato',art:'corona',bs:130},
+ {d:3.6,t:'light',pre:'Desde 2015, la UNESCO lo declaró',big:'Patrimonio',post:'Cultural Inmaterial de la Humanidad',postY:370,art:'sombrero2'},
+ {d:4.2,t:'light',pre:'Este video lo hizo',big:'Claude',art:'claude',final:true},
+];
+A.sombrero2 = A.sombrero;
+let acc=0; S.forEach(s=>{s.start=acc;acc+=s.d}); const TOTAL=acc+1.6; window.TOTAL=TOTAL;
+
+// stripes (sombrero vueltiao zigzag)
+document.getElementById('stripes').innerHTML = `<polyline points="${Array.from({length:75}).map((_,i)=>`${i*20},${i%2?100:20}`).join(' ')}" fill="none" stroke="#f6efdc" stroke-width="14"/>`;
+const stripesTop = document.getElementById('stripes'); stripesTop.style.top='1760px';
+const s2 = stripesTop.cloneNode(true); s2.style.top='40px'; document.getElementById('stage').insertBefore(s2, stripesTop);
+
+const wrap=document.getElementById('cardwrap');
+S.forEach((s,i)=>{
+ const c=document.createElement('div'); c.className='card '+s.t; c.id='c'+i;
+ const bigTop = s.bigTop||185;
+ c.innerHTML = `<div class="grain"></div><div class="ring"></div>
+  <div class="pre">${s.pre}</div>
+  ${s.big?`<div class="big" style="top:${bigTop}px;font-size:${s.bs||150}px">${s.big}</div>`:''}
+  ${s.post?`<div class="post" style="top:${s.postY}px">${s.post}</div>`:''}
+  <div class="art">${A[s.art]}</div>
+  <div class="spark" style="left:70px;top:520px">✦</div><div class="spark" style="right:80px;top:640px">✦</div>`;
+ if(s.art==='sombrero') {c.querySelector('.pre').style.top='110px'; }
+ if(s.art==='diablo'||s.art==='aires') c.querySelector('.pre').style.top='110px';
+ wrap.appendChild(c);
+});
+
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+
+window.render = function(t){
+ S.forEach((s,i)=>{
+  const c=document.getElementById('c'+i); const lt=t-s.start;
+  const last = i===S.length-1;
+  if(lt< -0.5 || (lt> s.d+0.5 && !last)){c.style.display='none';return}
+  c.style.display='block';
+  const inP = eo(lt/0.55), outP = last?0:eio((lt-(s.d-0.35))/0.45);
+  const x = (1-inP)*1100 - outP*1150, rot=(1-inP)*28 - outP*22, sc=0.92+0.08*inP - outP*0.06;
+  const drift = Math.sin(t*0.9+i)*1.2;
+  c.style.transform=`translateX(${x}px) rotateY(${-rot+drift}deg) rotateZ(${(1-inP)*4-outP*4}deg) scale(${sc})`;
+  c.style.zIndex = 10+i;
+  const pre=c.querySelector('.pre'); pre.style.opacity=.85*eo((lt-0.25)/0.4); pre.style.transform=`translateY(${(1-eo((lt-0.25)/0.4))*25}px)`;
+  const big=c.querySelector('.big');
+  if(big){const p=eo((lt-0.5)/0.55); big.style.opacity=p; big.style.transform=`translateY(${(1-p)*60}px) scale(${0.85+0.15*back((lt-0.5)/0.55)})`; big.style.filter=`blur(${(1-p)*14}px)`;}
+  const post=c.querySelector('.post'); if(post){const p=eo((lt-1.0)/0.5); post.style.opacity=.8*p; post.style.transform=`translateY(${(1-p)*20}px)`;}
+  const art=c.querySelector('.art'); const ap=back((lt-0.35)/0.7);
+  art.style.transform=`translateY(${(1-eo((lt-0.35)/0.7))*120 + Math.sin(lt*2)*6}px) scale(${0.75+0.25*ap + lt*0.012})`; art.style.opacity=eo((lt-0.35)/0.4);
+  if(s.art==='aires') c.querySelectorAll('.aire').forEach((a,k)=>{const p=eo((lt-0.5-k*0.45)/0.45); a.style.opacity=p; a.style.transform=`translateX(${(1-p)*(k%2?-200:200)}px)`});
+  if(s.art==='claude'){const sv=art.querySelector('svg'); sv.style.transform=`rotate(${lt*40}deg)`; art.style.marginBottom='200px'}
+  c.querySelector('.ring').style.transform=`rotate(${t*12}deg)`;
+  c.querySelectorAll('.spark').forEach((sp,k)=>{sp.style.opacity=.4+.6*Math.abs(Math.sin(t*2.5+k*1.7)); sp.style.transform=`scale(${.7+.5*Math.abs(Math.sin(t*2+k))})`});
+ });
+ // flash on cut
+ let fl=0; S.forEach(s=>{const d=t-s.start; if(d>=0&&d<0.15&&s.start>0) fl=Math.max(fl,(1-d/0.15)*0.18)}); document.getElementById('flash').style.opacity=fl;
+ document.getElementById('glow').style.transform=`scale(${1+0.06*Math.sin(t*3.6)})`;
+ document.querySelectorAll('#stripes').forEach((e,k)=>e.style.transform=`translateX(${((t*40)%40)*(k?1:-1)}px)`);
+ const h=document.getElementById('header'); const hp=eo(t/0.6); h.style.opacity=hp; h.style.transform=`translateY(${(1-hp)*-40}px)`;
+ document.getElementById('fade').style.opacity = cl((t-(TOTAL-1.0))/1.0);
+};
+render(0);
+</script></body></html>
