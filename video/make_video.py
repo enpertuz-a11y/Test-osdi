@@ -879,24 +879,27 @@ def s_claves(ctx, lt, d):
         y += hh + 40
 
 
+REFS = [
+    "1. Mondino BJ. Inflammatory diseases of the peripheral cornea. Ophthalmology. 1988;95(4):463-72. doi:10.1016/s0161-6420(88)33164-7",
+    "2. Lin A, Ahmad S, Amescua G, et al. Blepharitis Preferred Practice Pattern. Ophthalmology. 2024;131(4):P50-P86. doi:10.1016/j.ophtha.2023.12.036",
+    "3. Jayamanne DG, Dayan M, Jenkins D, Porter R. The role of staphylococcal superantigens in the pathogenesis of marginal keratitis. Eye (Lond). 1997;11(Pt 5):618-21. doi:10.1038/eye.1997.165",
+    "4. Liu X, Ye X, Bi Y. Staphylococcus-associated marginal keratitis secondary to pterygium surgery: a case report. BMC Ophthalmol. 2021;21(1):157. doi:10.1186/s12886-021-01914-6",
+    "5. Viswalingam M, Rauz S, Morlet N, Dart JKG. Blepharokeratoconjunctivitis in children: diagnosis and treatment. Br J Ophthalmol. 2005;89(4):400-3. doi:10.1136/bjo.2004.052134",
+    "6. Donshik PC, Suchecki JK, Ehlers WH. Peripheral corneal infiltrates associated with contact lens wear. Trans Am Ophthalmol Soc. 1995;93:49-60.",
+]
+
+
 def s_cierre(ctx, lt, d):
-    a = appear(lt, 0.2, 1.0)
-    text(ctx, "Queratitis marginal", W / 2, 440, 84, WHITE, a, bold=True, align="center", family=TITLE_FONT)
-    rgba(ctx, TEAL, a)
-    ctx.rectangle(W / 2 - 80, 485, 160, 6)
-    ctx.fill()
-    text(ctx, "Material educativo. No sustituye la valoración por un oftalmólogo.", W / 2, 580, 32,
-         MUTED, appear(lt, 0.8), align="center")
-    text(ctx, "Referencias: AAO Basic and Clinical Science Course, Sección 8 (Enfermedades externas y córnea);",
-         W / 2, 700, 24, MUTED, 0.8 * appear(lt, 1.4), align="center")
-    text(ctx, "Kanski's Clinical Ophthalmology; Krachmer, Cornea.", W / 2, 738, 24, MUTED,
-         0.8 * appear(lt, 1.4), align="center")
+    header(ctx, 10, "Referencias", appear(lt, 0))
+    y = 240
+    for k, ref in enumerate(REFS):
+        y += para(ctx, ref, 120, y, 1680, 27, WHITE, appear(lt, 0.3 + k * 0.25), lh=1.3) + 22
 
 
 SCENES = [
     (s_title, 8.0), (s_que_es, 11.0), (s_anatomia, 12.0), (s_fisio, 15.0), (s_localizacion, 15.0),
     (s_sintomas, 11.0), (s_exploracion, 13.0), (s_diferencial, 15.0), (s_tratamiento, 16.0),
-    (s_claves, 11.0), (s_cierre, 7.0),
+    (s_claves, 11.0), (s_cierre, 14.0),
 ]
 STARTS = []
 _acc = 0.0
@@ -920,7 +923,7 @@ def render_frame(i):
             fn(ctx, lt, d)
             ctx.pop_group_to_source()
             ctx.paint_with_alpha(alpha)
-            if fn not in (s_title, s_cierre):
+            if fn is not s_title:
                 chrome(ctx, t, TOTAL)
             break
     surf.flush()
