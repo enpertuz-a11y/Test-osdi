@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Simulador de capsulorrexis</title>
+<meta name="claude:search" content="Juego de entrenamiento en español para practicar la capsulorrexis circular continua de la cirugía de catarata. La persona punciona la cápsula, toma el colgajo con la pinza y guía el desgarro en círculo mientras mantiene llena la cámara, y recibe una puntuación. Cinco casos. Vista de microscopio con reflejo naranja sobre campo quirúrgico azul.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d3a5c;--deep:#072337;--panel:#164d75;--line:#3b7ba8;--ink:#f3faff;--soft:#b9dbf0;--hot:#ff9a4d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(24px,3.4vw,34px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:19px}
+p{margin:0}
+header,main,.learn,footer{padding-inline:max(16px,calc((100vw - 1240px)/2))}
+header{padding-block:16px 10px}
+#cases{display:flex;gap:6px;overflow-x:auto;padding-block:12px 2px}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#cases button{flex:none}#cases button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#0a2a42}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,360px);gap:20px;align-items:start;padding-bottom:36px}
+.scope{width:min(100%,calc(100vh - 170px));min-width:min(100%,380px);aspect-ratio:1;margin-inline:auto}
+#eye{display:block;width:100%;height:100%;border-radius:50%;touch-action:none;cursor:none;background:#000;box-shadow:0 0 0 10px #051a29,0 0 0 11px #3b7ba8}
+#msg{min-height:3em;margin:20px auto 0;max-width:60ch;text-align:center;font-weight:500}
+#brief{color:var(--soft);max-width:75ch}
+aside,.dock{display:grid;gap:14px}
+.gauge{display:grid;grid-template-columns:1fr auto;gap:4px 8px}.gauge output{font-weight:700;font-variant-numeric:tabular-nums}
+.gauge i{grid-column:1/-1;height:14px;border-radius:7px;background:var(--deep);overflow:hidden}.gauge b{display:block;height:100%;background:var(--ink)}.gauge b.low{background:var(--hot)}
+#fill{background:var(--hot);border-color:var(--hot);color:#321400;min-height:56px;font-size:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;background:var(--deep);border-radius:10px;padding:10px}
+.stats dt{font-size:13px;color:var(--soft)}.stats dd{margin:0;font:800 20px/1.2 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+#side{display:block;width:100%;height:130px;border-radius:10px;background:var(--deep)}
+.checks{display:grid;gap:2px}.checks label{display:flex;gap:10px;align-items:center;min-height:44px}.checks input{width:20px;height:20px;accent-color:var(--hot);flex:none}
+#report{position:fixed;inset:0;background:#04182ae6;display:grid;place-items:center;padding:16px;overflow:auto;z-index:2}
+#report>div{background:var(--panel);border-radius:14px;padding:clamp(18px,4vw,32px);width:min(560px,100%);display:grid;gap:16px}
+#total{font:800 64px/1 "Red Hat Display",sans-serif}
+.bar{display:grid;grid-template-columns:7em 1fr 3.6em;gap:10px;align-items:center;font-size:15px}.bar i{height:12px;border-radius:6px;background:var(--deep);overflow:hidden}.bar i b{display:block;height:100%;background:var(--hot)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tips{margin:0;padding-left:20px;display:grid;gap:6px}
+.learn{background:#f08a3c;color:#2b1100;padding-block:clamp(32px,5vw,60px)}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 32px}
+.steps p{margin-top:6px}
+footer{padding-block:28px;font-size:15px;color:var(--soft);display:grid;gap:10px}footer p{max-width:85ch}footer a{color:var(--ink)}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}.scope{width:min(100%,50vh);min-width:min(100%,250px)}#msg{margin-top:14px;min-height:2.6em;font-size:15px;line-height:1.3}.dock{position:fixed;left:0;right:0;bottom:0;z-index:1;padding:8px 16px 10px;gap:8px;background:var(--bg);border-top:1px solid var(--line)}#fill{min-height:50px}footer{padding-bottom:150px}}
+</style></head><body>
+<header>
+  <h1>Simulador de capsulorrexis</h1>
+  <nav id="cases" aria-label="Casos"></nav>
+  <p id="brief"></p>
+</header>
+<main>
+  <section>
+    <div class="scope"><canvas id="eye" tabindex="0" role="application" aria-label="Vista del microscopio. Flechas para mover el instrumento, espacio para cerrar o abrir la pinza, V para viscoelástico, T para teñir."></canvas></div>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </section>
+  <aside>
+    <div class="dock">
+      <div class="gauge"><span>Cámara anterior</span><output id="ovdOut" aria-live="off"></output><i><b id="ovdBar"></b></i></div>
+      <button id="fill">Inyectar viscoelástico</button>
+    </div>
+    <figure><canvas id="side"></canvas><figcaption id="depth"></figcaption></figure>
+    <dl class="stats">
+      <div><dt>Avance</dt><dd id="sTurn"></dd></div><div><dt>Diámetro en la punta</dt><dd id="sSize"></dd></div><div><dt>Colgajo libre</dt><dd id="sHold"></dd></div>
+    </dl>
+    <button id="dye">Teñir con azul tripano</button>
+    <div class="checks">
+      <label><input id="guide" type="checkbox" checked>Ver guía de 5,25 mm</label>
+      <label><input id="arrow" type="checkbox" checked>Ver hacia dónde va el desgarro</label>
+      <label><input id="clock" type="checkbox">Desgarrar en sentido horario</label>
+    </div>
+    <div class="pair"><button id="restart">Reiniciar</button><button id="finish">Terminar caso</button></div>
+  </aside>
+</main>
+<section class="learn">
+  <h2>Cómo guiar el desgarro</h2>
+  <ol class="steps">
+    <li><h3>Llena la cámara primero</h3><p>El viscoelástico aplana la cara anterior del cristalino. Si la cámara se vacía, la cápsula se abomba y el desgarro corre hacia la periferia.</p></li>
+    <li><h3>Punciona en el centro</h3><p>Pulsa cerca del centro y arrastra hacia fuera hasta el círculo guía. Al soltar se levanta el primer colgajo.</p></li>
+    <li><h3>Tira por delante, no hacia fuera</h3><p>Con el colgajo doblado, lleva la pinza en la dirección del círculo. Si el desgarro se abre, tira más hacia el centro.</p></li>
+    <li><h3>Vuelve a tomar cerca</h3><p>Cuanto más lejos está la pinza del punto de desgarro, menos control tienes. Suelta y toma otra vez cada cuarto de vuelta, o antes.</p></li>
+    <li><h3>Si se te va, para</h3><p>Rellena la cámara. Luego toma cerca del desgarro y tira hacia atrás y hacia el centro. Es la maniobra de rescate de Little, y funciona antes de que el desgarro llegue a la zónula.</p></li>
+    <li><h3>Cierra de fuera hacia dentro</h3><p>Termina un poco por fuera del punto de inicio. Así el borde queda continuo, sin un pico que pueda rasgarse después.</p></li>
+  </ol>
+</section>
+<footer>
+  <p>Por qué importa el tamaño: en un estudio con 10 años de seguimiento, una rexis que no solapaba el borde de la óptica se asoció con descentrado de la LIO y con más necesidad de capsulotomía YAG. Haripriya y cols., 2025, vía PubMed, <a href="https://doi.org/10.1016/j.ajo.2025.06.043">doi.org/10.1016/j.ajo.2025.06.043</a>.</p>
+  <p>Maniobra de rescate por tracción hacia atrás: Little, Smith y Packer, 2006, vía PubMed, <a href="https://doi.org/10.1016/j.jcrs.2006.03.038">doi.org/10.1016/j.jcrs.2006.03.038</a>. La guía de 5,25 mm es una elección del juego para cubrir una óptica de 6 mm.</p>
+  <p>Es un juego de práctica. La fuerza, la elasticidad, la fuga de viscoelástico y la puntuación están simplificadas y no han sido validadas clínicamente. No sustituye el laboratorio húmedo ni la cirugía supervisada.</p>
+</footer>
+<div id="report" role="dialog" aria-modal="true" aria-labelledby="rTitle" hidden><div>
+  <h2 id="rTitle" tabindex="-1"></h2><p><span id="total"></span> de 100 <span id="best"></span></p>
+  <p id="facts"></p><div id="bars"></div><ul id="tips"></ul>
+  <div class="pair"><button id="again">Repetir caso</button><button id="next">Siguiente caso</button></div>
+  <button id="look">Ver el resultado</button>
+</div></div>
+<script src="sim.js"></script><script src="render.js"></script><script src="app.js"></script>
+</body></html>
