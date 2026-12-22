@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Simulador de capsulotomía YAG</title>
+<meta name="claude:search" content="Juego de entrenamiento en español para practicar la capsulotomía posterior con láser Nd:YAG. La persona apunta con la lámpara de hendidura, ajusta foco, energía y desfase, dispara sobre una cápsula elástica que se rasga y recibe una puntuación. Cinco casos clínicos. Fondo oscuro con reflejo rojo de retroiluminación. Simulador quirúrgico de oftalmología.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1c0b09;--deep:#120605;--panel:#321410;--line:#6b3329;--ink:#fff1e6;--soft:#e3b8a6;--red:#e2502f;--cut:#b9f3ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(24px,3.4vw,34px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:19px}
+p{margin:0}
+header,main,.learn,footer{padding-inline:max(16px,calc((100vw - 1240px)/2))}
+header{padding-block:16px 10px}
+#cases{display:flex;gap:6px;overflow-x:auto;padding-block:12px 2px}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+:focus-visible{outline:3px solid var(--cut);outline-offset:2px}
+#cases button{flex:none}#cases button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#1c0503}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,360px);gap:20px;align-items:start;padding-bottom:36px}
+.scope{position:relative;width:min(100%,calc(100vh - 170px));min-width:min(100%,380px);aspect-ratio:1;margin-inline:auto}
+#eye{display:block;width:100%;height:100%;border-radius:50%;touch-action:none;cursor:none;background:#000;box-shadow:0 0 0 10px #0b0403,0 0 0 11px #57291f}
+#msg{min-height:3em;margin:20px auto 0;max-width:60ch;text-align:center;font-weight:500}
+#brief{color:var(--soft);max-width:75ch}
+aside{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+.row output{font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--red)}
+.ends{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:-8px}
+#fire{background:var(--cut);color:#08262d;border-color:var(--cut);min-height:60px;font-size:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checks{display:grid;gap:2px}.checks label{display:flex;gap:10px;align-items:center;min-height:44px}.checks input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;background:var(--deep);border-radius:10px;padding:10px}
+.stats dt{font-size:13px;color:var(--soft)}.stats dd{margin:0;font:800 20px/1.2 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+figure{margin:0}figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+#side,.chart{display:block;width:100%;height:120px;border-radius:8px;background:var(--deep)}
+.chart{background:#fff;color:#111;overflow:hidden;display:grid;place-content:center;text-align:center;font:800 40px/1 "Red Hat Display",sans-serif}
+.chart span{display:block;letter-spacing:.2em;margin-right:-.2em}.chart span+span{font-size:24px;margin-top:6px}.chart span+span+span{font-size:14px}
+#report{position:fixed;inset:0;background:#0d0403e6;display:grid;place-items:center;padding:16px;overflow:auto;z-index:2}
+#report>div{background:var(--panel);border-radius:14px;padding:clamp(18px,4vw,32px);width:min(560px,100%);display:grid;gap:16px}
+#total{font:800 64px/1 "Red Hat Display",sans-serif}
+.bar{display:grid;grid-template-columns:9.5em 1fr 3.6em;gap:10px;align-items:center;font-size:15px}.bar i{height:12px;border-radius:6px;background:var(--deep);overflow:hidden}.bar i b{display:block;height:100%;background:var(--red)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tips{margin:0;padding-left:20px;display:grid;gap:6px}
+.learn{background:#7d2415;padding-block:clamp(32px,5vw,60px)}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 32px}
+.steps p{margin-top:6px}
+footer{padding-block:28px;font-size:15px;color:var(--soft);display:grid;gap:10px}footer p{max-width:85ch}footer a{color:var(--cut)}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}.scope{width:min(100%,58vh);min-width:min(100%,280px)}#msg{margin-top:16px}.bar{grid-template-columns:7.5em 1fr 3.4em}#fire{position:fixed;left:16px;right:16px;bottom:10px;z-index:1;box-shadow:0 0 0 10px var(--bg)}footer{padding-bottom:96px}}
+</style></head><body>
+<header>
+  <h1>Simulador de capsulotomía YAG</h1>
+  <nav id="cases" aria-label="Casos"></nav>
+  <p id="brief"></p>
+</header>
+<main>
+  <section>
+    <div class="scope"><canvas id="eye" tabindex="0" role="application" aria-label="Vista de la lámpara de hendidura. Flechas para apuntar, W y S para enfocar, Q y E para la energía, espacio para disparar."></canvas></div>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </section>
+  <aside>
+    <button id="fire">Disparar</button>
+    <div class="row"><label for="focus">Foco de la mira</label><output id="focusOut" for="focus"></output>
+      <input id="focus" type="range" min="0" max="1000" step="5"><div class="ends"><span>Anterior (LIO)</span><span>Posterior (vítreo)</span></div></div>
+    <div class="row"><label for="energy">Energía por pulso</label><output id="energyOut" for="energy"></output>
+      <input id="energy" type="range" min="0.5" max="6" step="0.1"></div>
+    <div class="row"><label for="offset">Desfase posterior</label><output id="offsetOut" for="offset"></output>
+      <input id="offset" type="range" min="0" max="350" step="25"></div>
+    <dl class="stats">
+      <div><dt>Apertura</dt><dd id="sOpen"></dd></div><div><dt>Disparos</dt><dd id="sShots"></dd></div>
+      <div><dt>Total mJ</dt><dd id="sEnergy"></dd></div><div><dt>Marcas LIO</dt><dd id="sPits"></dd></div>
+    </dl>
+    <div class="views">
+      <figure><canvas id="side"></canvas><figcaption id="depth">Corte lateral por la mira</figcaption></figure>
+      <figure><div class="chart" id="chart" aria-hidden="true"><span>E F P</span><span>T O Z L</span><span>P E C F D</span></div><figcaption>Lo que ve el paciente</figcaption></figure>
+    </div>
+    <div class="checks">
+      <label><input id="lens" type="checkbox">Lente de contacto de Abraham</label>
+      <label><input id="aid" type="checkbox" checked>Ver el corte lateral (ayuda)</label>
+      <label><input id="guide" type="checkbox" checked>Ver guía de corte en cruz</label>
+      <label><input id="sound" type="checkbox" checked>Sonido</label>
+    </div>
+    <div class="pair"><button id="restart">Reiniciar</button><button id="finish">Terminar caso</button></div>
+  </aside>
+</main>
+<section class="learn">
+  <h2>Cómo hacer un buen caso</h2>
+  <ol class="steps">
+    <li><h3>Une las dos miras</h3><p>Los dos puntos rojos se juntan cuando la mira está sobre la cápsula. Si los ves separados, mueve el foco. La cápsula es curva, así que reenfoca al alejarte del centro.</p></li>
+    <li><h3>Desfasa hacia atrás</h3><p>La onda de choque se expande hacia la LIO. Con 100 a 250 µm de desfase posterior el impacto ocurre justo detrás de la cápsula y la lente queda protegida.</p></li>
+    <li><h3>Empieza con poca energía</h3><p>Prueba con 1 a 1,5 mJ y sube solo si la cápsula no cede. La fibrosis necesita más. Intenta no pasar de 80 mJ en total.</p></li>
+    <li><h3>Corta en cruz</h3><p>Comienza en las 12, fuera del eje visual, baja hasta las 6 y luego completa de 3 a 9. La tensión abre los cuatro colgajos y se retraen solos.</p></li>
+    <li><h3>Cuida el centro y el borde</h3><p>Una marca en la LIO dentro de los 3 mm centrales es la que más molesta. No cortes más allá del borde de la óptica: el vítreo puede pasar por ahí.</p></li>
+    <li><h3>Evita soltar un disco</h3><p>El corte circular completo deja un fragmento libre que el paciente puede ver como una mosca volante grande. Deja siempre los colgajos unidos.</p></li>
+  </ol>
+</section>
+<footer>
+  <p>En un paciente real también importan la indicación, la dilatación, el consentimiento, el control de la presión intraocular después del láser y explicar los signos de alarma de desgarro o desprendimiento de retina: destellos, moscas volantes nuevas o una sombra en el campo visual.</p>
+  <p>El límite de 80 mJ se basa en un estudio de 30 ojos donde superar esa energía total se asoció con presión y grosor macular más altos: Ari y cols., 2012, vía PubMed, <a href="https://doi.org/10.3928/15428877-20120705-03">doi.org/10.3928/15428877-20120705-03</a>.</p>
+  <p>Es un juego de práctica. Las distancias, los umbrales, el comportamiento del tejido y la puntuación están simplificados y no han sido validados clínicamente. No sustituye el entrenamiento supervisado ni los parámetros de tu equipo.</p>
+</footer>
+<div id="report" role="dialog" aria-modal="true" aria-labelledby="rTitle" hidden><div>
+  <h2 id="rTitle"></h2><p><span id="total"></span> de 100 <span id="best"></span></p>
+  <div id="bars"></div><ul id="tips"></ul>
+  <div class="pair"><button id="again">Repetir caso</button><button id="next">Siguiente caso</button></div>
+  <button id="look">Ver el resultado</button>
+</div></div>
+<script src="sim.js"></script><script src="render.js"></script><script src="app.js"></script>
+</body></html>
