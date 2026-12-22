@@ -1,0 +1,14 @@
+[
+{"id":"gancho","gap":0.5,"lines":["Esta gota va a atravesar tu córnea.","Y nosotros vamos a bajar con ella."]},
+{"id":"superficie","gap":0.6,"lines":["La córnea es la ventana del ojo: medio milímetro de tejido transparente.","La gota es un álcali, como el que hay en la cal, el amoníaco o un destapacaños.","Dos de cada tres quemaduras químicas del ojo empiezan así."]},
+{"id":"epitelio","gap":0.6,"lines":["Primera capa: el epitelio.","El álcali convierte en jabón la grasa de sus membranas.","Las células se deshacen, y la puerta queda abierta."]},
+{"id":"acido","gap":0.7,"lines":["Un ácido actúa distinto: coagula las proteínas y forma una costra que frena su propio avance.","Por eso suele quedarse más arriba. Pero si es fuerte, puede ser igual de grave."]},
+{"id":"estroma","gap":0.7,"lines":["Debajo está el estroma, casi todo el grosor de la córnea.","Son fibras de colágeno tan ordenadas que la luz pasa sin dispersarse.","El álcali destruye lo que las mantiene en su sitio. Se desordenan, y la ventana se empaña."]},
+{"id":"endotelio","gap":0.7,"lines":["Al fondo, el endotelio: una sola capa de células que casi no se regenera.","Y detrás, el interior del ojo. Si el químico llega hasta aquí, puede subir la presión y dejar un glaucoma."]},
+{"id":"rebobina","gap":0.9,"lines":["Ahora, volvamos al principio."]},
+{"id":"agua","gap":0.8,"lines":["Misma gota. Pero esta vez, alguien abre el grifo.","Agua de inmediato. La del grifo sirve.","Párpados bien abiertos, sin frotar, durante al menos veinte minutos.","No busques un antídoto, ni intentes neutralizarlo con otro químico.","Y después, a urgencias. Allí siguen lavando hasta que el pe hache vuelva a ser normal."]},
+{"id":"grados","gap":0.8,"lines":["¿Qué tan grave es? La respuesta está en el borde de la córnea: el limbo.","Ahí viven las células madre que la reparan.","Si el borde conserva su sangre, el pronóstico es bueno.","Si se queda blanco en más de la mitad, es malo."]},
+{"id":"tratamiento","gap":0.8,"lines":["Luego toca ayudar al ojo a cerrar la herida.","Lágrimas artificiales, antibiótico en gotas, corticoides los primeros días, vitamina C y doxiciclina. Siempre con un oftalmólogo.","En los casos graves se cubre el ojo con membrana amniótica.","Y más adelante puede hacer falta un trasplante."]},
+{"id":"luz","gap":0.8,"lines":["Pero no todas las quemaduras son químicas. La luz también quema.","Soldar sin careta, o el sol sobre la nieve, dañan el epitelio sin que lo notes.","El dolor llega después, muchas veces entre seis y doce horas más tarde.","Suele curar en uno o dos días."]},
+{"id":"cierre","gap":0.9,"lines":["Quédate con tres cosas.","Gafas, antes.","Agua, de inmediato.","Urgencias, siempre."]}
+]

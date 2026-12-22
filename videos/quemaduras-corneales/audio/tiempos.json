@@ -1,0 +1,274 @@
+{
+ "dur": 144.286,
+ "scenes": [
+  {
+   "id": "gancho",
+   "t": 0.7,
+   "lines": [
+    {
+     "text": "Esta gota va a atravesar tu córnea.",
+     "a": 0.7,
+     "b": 2.991
+    },
+    {
+     "text": "Y nosotros vamos a bajar con ella.",
+     "a": 3.311,
+     "b": 5.499
+    }
+   ],
+   "end": 5.499
+  },
+  {
+   "id": "superficie",
+   "t": 6.099,
+   "lines": [
+    {
+     "text": "La córnea es la ventana del ojo: medio milímetro de tejido transparente.",
+     "a": 6.099,
+     "b": 10.14
+    },
+    {
+     "text": "La gota es un álcali, como el que hay en la cal, el amoníaco o un destapacaños.",
+     "a": 10.46,
+     "b": 14.628
+    },
+    {
+     "text": "Dos de cada tres quemaduras químicas del ojo empiezan así.",
+     "a": 14.948,
+     "b": 18.237
+    }
+   ],
+   "end": 18.237
+  },
+  {
+   "id": "epitelio",
+   "t": 18.837,
+   "lines": [
+    {
+     "text": "Primera capa: el epitelio.",
+     "a": 18.837,
+     "b": 20.541
+    },
+    {
+     "text": "El álcali convierte en jabón la grasa de sus membranas.",
+     "a": 20.861,
+     "b": 24.052
+    },
+    {
+     "text": "Las células se deshacen, y la puerta queda abierta.",
+     "a": 24.372,
+     "b": 27.145
+    }
+   ],
+   "end": 27.145
+  },
+  {
+   "id": "acido",
+   "t": 27.845,
+   "lines": [
+    {
+     "text": "Un ácido actúa distinto: coagula las proteínas y forma una costra que frena su propio avance.",
+     "a": 27.845,
+     "b": 33.112
+    },
+    {
+     "text": "Por eso suele quedarse más arriba. Pero si es fuerte, puede ser igual de grave.",
+     "a": 33.432,
+     "b": 38.13
+    }
+   ],
+   "end": 38.13
+  },
+  {
+   "id": "estroma",
+   "t": 38.83,
+   "lines": [
+    {
+     "text": "Debajo está el estroma, casi todo el grosor de la córnea.",
+     "a": 38.83,
+     "b": 42.048
+    },
+    {
+     "text": "Son fibras de colágeno tan ordenadas que la luz pasa sin dispersarse.",
+     "a": 42.368,
+     "b": 46.358
+    },
+    {
+     "text": "El álcali destruye lo que las mantiene en su sitio. Se desordenan, y la ventana se empaña.",
+     "a": 46.678,
+     "b": 52.216
+    }
+   ],
+   "end": 52.216
+  },
+  {
+   "id": "endotelio",
+   "t": 52.916,
+   "lines": [
+    {
+     "text": "Al fondo, el endotelio: una sola capa de células que casi no se regenera.",
+     "a": 52.916,
+     "b": 56.961
+    },
+    {
+     "text": "Y detrás, el interior del ojo. Si el químico llega hasta aquí, puede subir la presión y dejar un glaucoma.",
+     "a": 57.281,
+     "b": 63.027
+    }
+   ],
+   "end": 63.027
+  },
+  {
+   "id": "rebobina",
+   "t": 63.927,
+   "lines": [
+    {
+     "text": "Ahora, volvamos al principio.",
+     "a": 63.927,
+     "b": 65.745
+    }
+   ],
+   "end": 65.745
+  },
+  {
+   "id": "agua",
+   "t": 66.545,
+   "lines": [
+    {
+     "text": "Misma gota. Pero esta vez, alguien abre el grifo.",
+     "a": 66.545,
+     "b": 69.747
+    },
+    {
+     "text": "Agua de inmediato. La del grifo sirve.",
+     "a": 70.067,
+     "b": 72.68
+    },
+    {
+     "text": "Párpados bien abiertos, sin frotar, durante al menos veinte minutos.",
+     "a": 73.0,
+     "b": 76.786
+    },
+    {
+     "text": "No busques un antídoto, ni intentes neutralizarlo con otro químico.",
+     "a": 77.106,
+     "b": 80.718
+    },
+    {
+     "text": "Y después, a urgencias. Allí siguen lavando hasta que el pH vuelva a ser normal.",
+     "a": 81.038,
+     "b": 85.895
+    }
+   ],
+   "end": 85.895
+  },
+  {
+   "id": "grados",
+   "t": 86.695,
+   "lines": [
+    {
+     "text": "¿Qué tan grave es? La respuesta está en el borde de la córnea: el limbo.",
+     "a": 86.695,
+     "b": 91.027
+    },
+    {
+     "text": "Ahí viven las células madre que la reparan.",
+     "a": 91.347,
+     "b": 93.695
+    },
+    {
+     "text": "Si el borde conserva su sangre, el pronóstico es bueno.",
+     "a": 94.015,
+     "b": 97.177
+    },
+    {
+     "text": "Si se queda blanco en más de la mitad, es malo.",
+     "a": 97.497,
+     "b": 100.233
+    }
+   ],
+   "end": 100.233
+  },
+  {
+   "id": "tratamiento",
+   "t": 101.033,
+   "lines": [
+    {
+     "text": "Luego toca ayudar al ojo a cerrar la herida.",
+     "a": 101.033,
+     "b": 103.626
+    },
+    {
+     "text": "Lágrimas artificiales, antibiótico en gotas, corticoides los primeros días, vitamina C y doxiciclina. Siempre con un oftalmólogo.",
+     "a": 103.946,
+     "b": 111.59
+    },
+    {
+     "text": "En los casos graves se cubre el ojo con membrana amniótica.",
+     "a": 111.91,
+     "b": 115.352
+    },
+    {
+     "text": "Y más adelante puede hacer falta un trasplante.",
+     "a": 115.672,
+     "b": 118.42
+    }
+   ],
+   "end": 118.42
+  },
+  {
+   "id": "luz",
+   "t": 119.22,
+   "lines": [
+    {
+     "text": "Pero no todas las quemaduras son químicas. La luz también quema.",
+     "a": 119.22,
+     "b": 123.151
+    },
+    {
+     "text": "Soldar sin careta, o el sol sobre la nieve, dañan el epitelio sin que lo notes.",
+     "a": 123.471,
+     "b": 127.536
+    },
+    {
+     "text": "El dolor llega después, muchas veces entre seis y doce horas más tarde.",
+     "a": 127.856,
+     "b": 132.001
+    },
+    {
+     "text": "Suele curar en uno o dos días.",
+     "a": 132.321,
+     "b": 134.296
+    }
+   ],
+   "end": 134.296
+  },
+  {
+   "id": "cierre",
+   "t": 135.196,
+   "lines": [
+    {
+     "text": "Quédate con tres cosas.",
+     "a": 135.196,
+     "b": 136.701
+    },
+    {
+     "text": "Gafas, antes.",
+     "a": 137.021,
+     "b": 138.021
+    },
+    {
+     "text": "Agua, de inmediato.",
+     "a": 138.341,
+     "b": 139.578
+    },
+    {
+     "text": "Urgencias, siempre.",
+     "a": 139.898,
+     "b": 141.086
+    }
+   ],
+   "end": 141.086
+  }
+ ]
+}
