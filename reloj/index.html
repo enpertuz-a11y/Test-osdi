@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Reloj astronómico</title>
+<meta name="claude:search" content="Reloj completo en español con esfera analógica de complicaciones, hora digital con segundos, fase lunar, salida y puesta del Sol y la Luna, calendario lunar, reloj mundial, alarmas, cronómetro y temporizador. Se elige la ciudad y el formato de hora. Esfera clara sobre verde petróleo con aguja roja. También: widget de reloj, gran complicación, fases de la luna.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="ring" role="alert" hidden><b id="ringText"></b><button id="snooze">Posponer 5 min</button><button id="stopRing" class="hot">Parar</button></div>
+
+<header id="hero"><div class="wrap">
+  <svg id="dial" viewBox="-210 -210 420 420" role="img" aria-label="Reloj analógico con día, mes, 24 horas y fase lunar"></svg>
+  <div class="now">
+    <h1>Reloj astronómico</h1>
+    <label class="place">Lugar <select id="place"></select></label>
+    <p id="digital" role="timer" aria-live="off"></p>
+    <p id="date"></p>
+    <dl id="glance"></dl>
+    <div class="row">
+      <button id="fmt">12 horas</button>
+      <button id="sweep">Segundero continuo</button>
+      <button id="full" hidden>Pantalla completa</button>
+    </div>
+  </div>
+</div></header>
+
+<section id="moon"><div class="wrap">
+  <div>
+    <h2 id="phase"></h2>
+    <svg id="bigMoon" viewBox="-104 -104 208 208" role="img"></svg>
+    <dl id="moonFacts" class="facts"></dl>
+  </div>
+  <div>
+    <div class="head"><h2 id="month"></h2>
+      <button id="prev" aria-label="Mes anterior">‹</button><button id="today">Hoy</button><button id="next" aria-label="Mes siguiente">›</button></div>
+    <div id="cal"></div>
+    <h3>Próximas fases</h3>
+    <div id="phases"></div>
+  </div>
+</div></section>
+
+<section id="sun"><div class="wrap">
+  <h2 id="sunTitle"></h2>
+  <svg id="curve" role="img" aria-label="Altura del Sol a lo largo del día"></svg>
+  <dl id="sunFacts" class="facts"></dl>
+</div></section>
+
+<section id="tools"><div class="wrap">
+  <div><h2>Alarmas</h2>
+    <form id="alarmForm" class="row"><label>Hora <input id="alarmTime" type="time" value="07:00" required></label>
+      <label class="grow">Nombre <input id="alarmName" maxlength="30" placeholder="Despertar"></label><button class="hot">Añadir</button></form>
+    <ul id="alarms"></ul>
+    <p class="note">Suenan mientras esta página esté abierta, a la hora del lugar elegido.</p></div>
+  <div><h2>Cronómetro</h2><p id="sw" class="big"></p>
+    <div class="row"><button id="swGo" class="hot">Iniciar</button><button id="swLap">Vuelta</button><button id="swReset">Reiniciar</button></div><ol id="laps" reversed></ol></div>
+  <div><h2>Temporizador</h2><p id="tm" class="big"></p>
+    <div class="row" id="presets"></div>
+    <div class="row"><label>Min <input id="tmMin" type="number" min="0" max="999" value="5" inputmode="numeric"></label><label>Seg <input id="tmSec" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div>
+    <div class="row"><button id="tmGo" class="hot">Iniciar</button><button id="tmReset">Reiniciar</button></div></div>
+</div></section>
+
+<section id="world"><div class="wrap">
+  <div class="head"><h2>Reloj mundial</h2><label>Añadir <select id="add"></select></label></div>
+  <ul id="cities"></ul>
+</div></section>
+
+<section id="year"><div class="wrap">
+  <h2 id="yearTitle"></h2>
+  <div class="bar"><i id="yearBar"></i></div>
+  <dl id="yearFacts" class="facts"></dl>
+  <p class="note">Sol y Luna se calculan en tu navegador. Fases y estaciones tienen unos minutos de margen; el horizonte real (montañas, edificios) puede adelantar o retrasar salidas y puestas.</p>
+</div></section>
+<script src="astro.js"></script><script src="app.js"></script>
+</body></html>
