@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Es un hongo?</title>
+<meta name="claude:search" content="Juego diagnóstico en español sobre queratitis fúngica y sus imitadores. El jugador explora un ojo dibujado con una lámpara de hendidura, pregunta, elige pruebas con tiempo limitado y decide diagnóstico y tratamiento en ocho casos ficticios, con puntuación y explicación. Fondo azul cobalto. Simulador clínico, casos de úlcera corneal, quiz de oftalmología.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<div class="marco">
+<header class="top"><h1>¿Es un hongo?</h1><ol class="pasos" id="pasos" aria-label="Progreso de los casos"></ol><button id="reiniciar">Empezar de nuevo</button></header>
+<main>
+<section class="mesa" id="mesa" tabindex="-1">
+ <div class="equipo"><div class="fijo">
+  <div class="vista" id="vista"></div>
+  <div id="mandos">
+   <div class="luces" role="group" aria-label="Iluminación"><button data-luz="d">Difusa</button><button data-luz="b">Hendidura</button><button data-luz="c">Azul cobalto</button></div>
+   <label for="haz-x" id="haz-l">Mueve el haz por la córnea</label><input type="range" id="haz-x" min="190" max="450" step="2">
+  </div>
+  <div class="aviso" id="aviso" aria-live="polite"></div>
+  <div class="laminas" id="laminas"></div>
+ </div></div>
+ <div class="ficha">
+  <div id="paciente"></div>
+  <div class="reloj" id="reloj"></div>
+  <div><h3>Preguntar</h3><div class="acc" id="preguntas"></div><dl class="res" id="r-preg"></dl></div>
+  <div><h3>Pedir pruebas</h3><div class="acc" id="pruebas"></div><dl class="res" id="r-prue"></dl></div>
+ </div>
+</section>
+<form class="decide" id="decide"><h2>Tu decisión</h2>
+ <fieldset><legend id="l-p">¿Qué probabilidad hay de que sea un hongo?</legend><div class="prob"><input type="range" id="prob" min="0" max="100" step="5" aria-labelledby="l-p"><output id="prob-o" for="prob"></output></div><div class="ext"><span>Seguro que no</span><span>Seguro que sí</span></div></fieldset>
+ <fieldset><legend>Diagnóstico más probable</legend><div class="ops" id="o-dx"></div></fieldset>
+ <fieldset><legend>Primer tratamiento</legend><div class="ops" id="o-tx"></div></fieldset>
+ <button class="ir" id="confirmar">Confirmar</button><p class="falta" id="falta"></p>
+</form>
+<section class="cierre" id="cierre" tabindex="-1" hidden></section>
+<section class="fin" id="fin" tabindex="-1" hidden></section>
+</main>
+<footer class="pie">
+<details><summary>Cómo se juega y se puntúa</summary><ul>
+<li>Tienes 60 minutos por paciente. Cada pregunta y cada prueba gasta tiempo, y no alcanza para todo. Explorar con la lámpara es gratis.</li>
+<li>Con la luz de hendidura o azul cobalto, mueve el haz: los signos se registran al iluminarlos.</li>
+<li>Cada caso vale 100 puntos: diagnóstico 40, tratamiento 20, probabilidad 20 y pistas clave 20. Acertar que es un hongo pero no el tipo da la mitad del diagnóstico.</li>
+<li>La probabilidad premia estar seguro cuando aciertas y castiga estarlo cuando fallas. Un corticoide en una úlcera infecciosa sin controlar resta 20.</li></ul></details>
+<details><summary>Tabla de signos</summary><div class="tabla"><table class="stack"><thead><tr><th>Causa</th><th>Terreno</th><th>Signo que más orienta</th><th>Prueba útil</th></tr></thead><tbody id="chuleta"></tbody></table></div></details>
+<details><summary>Fuentes</summary><p>Según artículos consultados en PubMed. El resto del contenido es enseñanza clínica general.</p><ul>
+<li>Thomas y cols., 2005. Bordes serrados, escara elevada y color distinto del amarillo se asociaron de forma independiente a hongo filamentoso: probabilidad del 63 % con un signo y del 83 % con los tres. <a href="https://doi.org/10.1136/bjo.2005.076315">doi.org/10.1136/bjo.2005.076315</a></li>
+<li>Prajna y cols., 2013 (MUTT I). Natamicina frente a voriconazol tópicos. <a href="https://doi.org/10.1001/jamaophthalmol.2013.1497">doi.org/10.1001/jamaophthalmol.2013.1497</a></li>
+<li>Prajna y cols., 2016 (MUTT II). Añadir voriconazol oral no redujo de forma significativa la perforación ni la queratoplastia, y dio más efectos adversos. <a href="https://doi.org/10.1001/jamaophthalmol.2016.4096">doi.org/10.1001/jamaophthalmol.2016.4096</a></li>
+<li>Prajna y cols., 2017. Hipopion, tamaño y afectación del tercio posterior predicen mala evolución. <a href="https://doi.org/10.1001/jamaophthalmol.2017.2914">doi.org/10.1001/jamaophthalmol.2017.2914</a></li>
+<li>Chidambaram y cols., 2016. Confocal para filamentos fúngicos en úlceras de 3 mm o más: sensibilidad 85,7 % y especificidad 81,4 %, con lectores expertos. <a href="https://doi.org/10.1016/j.ophtha.2016.07.009">doi.org/10.1016/j.ophtha.2016.07.009</a></li>
+<li>Brown y cols., 2021. Más de un millón de casos de queratitis fúngica al año en el mundo. <a href="https://doi.org/10.1016/S1473-3099(20)30448-5">doi.org/10.1016/S1473-3099(20)30448-5</a></li></ul></details>
+<p>Pacientes ficticios y dibujos esquemáticos, con fines educativos. No sirve para diagnosticar ni tratar a personas reales. Un ojo rojo con dolor, mancha blanca o pérdida de visión necesita atención oftalmológica urgente.</p>
+</footer></div>
+<script src="js/casos.js"></script><script src="js/reglas.js"></script><script src="js/dibujo.js"></script><script src="js/juego.js"></script>
+</body></html>
